@@ -1,0 +1,371 @@
+/* Tailwind v4 entry point; all product colors and fonts are semantic tokens below. */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-positive: var(--positive);
+  --color-warning: var(--warning);
+  --color-calm: var(--calm);
+  --color-stress-low: var(--stress-low);
+  --color-stress-medium: var(--stress-medium);
+  --color-stress-high: var(--stress-high);
+  --color-sunshine: var(--sunshine);
+  --color-marigold: var(--marigold);
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-sky: var(--sky);
+  --color-lavender: var(--lavender);
+  --color-pink: var(--pink);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --font-sans: "Lexend", sans-serif;
+  --font-dyslexia: "Atkinson Hyperlegible", sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.988 0.018 94);
+  --foreground: oklch(0.23 0.048 164);
+  --card: oklch(0.998 0.008 94);
+  --card-foreground: oklch(0.23 0.048 164);
+  --popover: oklch(0.998 0.008 94);
+  --popover-foreground: oklch(0.23 0.048 164);
+
+  /* Radiant sunshine yellow primary with deep forest-pine text */
+  --primary: oklch(0.88 0.178 92);
+  --primary-foreground: oklch(0.21 0.052 164);
+  /* Fresh botanical mint-sage secondary */
+  --secondary: oklch(0.92 0.08 161);
+  --secondary-foreground: oklch(0.23 0.05 164);
+  --muted: oklch(0.955 0.026 93);
+  --muted-foreground: oklch(0.41 0.036 164);
+  /* Warm coral-tangerine accent */
+  --accent: oklch(0.75 0.175 37);
+  --accent-foreground: oklch(0.21 0.048 34);
+  --destructive: oklch(0.55 0.19 24);
+  --destructive-foreground: oklch(0.99 0.006 98);
+  --border: oklch(0.875 0.045 90);
+  --input: oklch(0.835 0.048 90);
+  --ring: oklch(0.66 0.175 72);
+
+  /* Semantic & complementary spectrum */
+  --positive: oklch(0.49 0.145 159);
+  --warning: oklch(0.61 0.175 60);
+  --calm: oklch(0.54 0.14 228);
+  --stress-low: oklch(0.49 0.145 159);
+  --stress-medium: oklch(0.66 0.175 68);
+  --stress-high: oklch(0.58 0.195 29);
+  --sunshine: oklch(0.89 0.18 92);
+  --marigold: oklch(0.56 0.165 68);
+  --coral: oklch(0.71 0.185 35);
+  --mint: oklch(0.88 0.105 161);
+  --sky: oklch(0.84 0.115 224);
+  --lavender: oklch(0.84 0.11 302);
+  --pink: oklch(0.86 0.125 8);
+
+  --chart-1: oklch(0.82 0.17 89);
+  --chart-2: oklch(0.54 0.135 157);
+  --chart-3: oklch(0.64 0.18 32);
+  --chart-4: oklch(0.60 0.135 224);
+  --chart-5: oklch(0.60 0.135 305);
+  --shadow-soft: 0 16px 38px -24px oklch(0.32 0.06 85 / 26%);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.175 0.022 160);
+  --foreground: oklch(0.96 0.014 96);
+  --card: oklch(0.22 0.026 158);
+  --card-foreground: oklch(0.96 0.014 96);
+  --popover: oklch(0.23 0.026 158);
+  --popover-foreground: oklch(0.96 0.014 96);
+
+  --primary: oklch(0.87 0.175 92);
+  --primary-foreground: oklch(0.19 0.042 164);
+  --secondary: oklch(0.33 0.07 160);
+  --secondary-foreground: oklch(0.94 0.04 158);
+  --muted: oklch(0.255 0.026 153);
+  --muted-foreground: oklch(0.75 0.022 98);
+  --accent: oklch(0.68 0.17 36);
+  --accent-foreground: oklch(0.18 0.03 34);
+  --destructive: oklch(0.68 0.16 24);
+  --destructive-foreground: oklch(0.99 0.006 98);
+  --border: oklch(0.35 0.032 150);
+  --input: oklch(0.35 0.032 150);
+  --ring: oklch(0.87 0.175 92);
+
+  --positive: oklch(0.74 0.135 155);
+  --warning: oklch(0.82 0.145 80);
+  --calm: oklch(0.76 0.115 222);
+  --stress-low: oklch(0.74 0.135 155);
+  --stress-medium: oklch(0.82 0.145 80);
+  --stress-high: oklch(0.74 0.165 27);
+  --sunshine: oklch(0.87 0.175 92);
+  --marigold: oklch(0.84 0.155 86);
+  --coral: oklch(0.77 0.165 35);
+  --mint: oklch(0.73 0.105 162);
+  --sky: oklch(0.76 0.105 224);
+  --lavender: oklch(0.77 0.105 304);
+  --pink: oklch(0.79 0.12 8);
+
+  --chart-1: oklch(0.86 0.16 90);
+  --chart-2: oklch(0.73 0.13 156);
+  --chart-3: oklch(0.75 0.16 29);
+  --chart-4: oklch(0.74 0.115 220);
+  --chart-5: oklch(0.76 0.10 306);
+  --shadow-soft: 0 18px 42px -24px oklch(0 0 0 / 58%);
+}
+
+.neuro-app--calm {
+  --background: oklch(0.96 0.025 193);
+  --foreground: oklch(0.24 0.04 197);
+  --card: oklch(0.985 0.014 192);
+  --card-foreground: oklch(0.24 0.04 197);
+  --primary: oklch(0.43 0.09 197);
+  --primary-foreground: oklch(0.99 0.01 190);
+  --muted: oklch(0.92 0.035 192);
+  --muted-foreground: oklch(0.43 0.05 197);
+  --border: oklch(0.85 0.035 192);
+}
+
+.text-scale-large :is(.text-xs, .text-sm, .text-base, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl) {
+  font-size: 1.125em;
+}
+
+.text-scale-xlarge :is(.text-xs, .text-sm, .text-base, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl) {
+  font-size: 1.25em;
+}
+
+.high-contrast {
+  --foreground: oklch(0.12 0.02 165);
+  --muted-foreground: oklch(0.30 0.025 165);
+  --border: oklch(0.52 0.03 165);
+  --input: oklch(0.52 0.03 165);
+  --marigold: oklch(0.46 0.16 64);
+}
+
+.dark.high-contrast {
+  --foreground: oklch(0.99 0 0);
+  --muted-foreground: oklch(0.86 0 0);
+  --border: oklch(0.70 0 0);
+  --input: oklch(0.70 0 0);
+  --marigold: oklch(0.90 0.16 90);
+}
+
+.color-blind-safe {
+  --stress-low: oklch(0.51 0.12 238);
+  --stress-medium: oklch(0.63 0.14 77);
+  --stress-high: oklch(0.54 0.19 26);
+  --chart-1: oklch(0.56 0.12 238);
+  --chart-2: oklch(0.68 0.13 76);
+  --chart-3: oklch(0.60 0.17 26);
+}
+
+/* Stress gauge strokes & status pills */
+.stress-stroke-low { stroke: var(--color-stress-low); }
+.stress-stroke-medium { stroke: var(--color-stress-medium); }
+.stress-stroke-high { stroke: var(--color-stress-high); }
+
+.stress-badge-low {
+  background: color-mix(in oklab, var(--color-stress-low) 16%, transparent);
+  color: var(--color-stress-low);
+}
+
+.stress-badge-medium {
+  background: color-mix(in oklab, var(--color-sunshine) 42%, transparent);
+  color: var(--color-marigold);
+}
+
+.stress-badge-high {
+  background: color-mix(in oklab, var(--color-stress-high) 16%, transparent);
+  color: var(--color-stress-high);
+}
+
+.neuro-sunlit-bg {
+  background-image:
+    radial-gradient(64rem 34rem at 10% -6%, color-mix(in oklab, var(--color-sunshine) 22%, transparent), transparent 62%),
+    radial-gradient(52rem 30rem at 92% 4%, color-mix(in oklab, var(--color-mint) 18%, transparent), transparent 58%),
+    radial-gradient(48rem 26rem at 55% 100%, color-mix(in oklab, var(--color-sky) 12%, transparent), transparent 60%);
+}
+
+.dark .neuro-sunlit-bg {
+  background-image:
+    radial-gradient(60rem 32rem at 12% -4%, color-mix(in oklab, var(--color-sunshine) 11%, transparent), transparent 62%),
+    radial-gradient(50rem 28rem at 90% 6%, color-mix(in oklab, var(--color-mint) 10%, transparent), transparent 58%);
+}
+
+.neuro-hero-glow {
+  box-shadow:
+    0 20px 50px -28px color-mix(in oklab, var(--color-sunshine) 65%, transparent),
+    var(--shadow-soft);
+}
+
+.neuro-card {
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-card);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 400ms ease, border-color 260ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.neuro-card:hover {
+  border-color: color-mix(in oklab, var(--color-sunshine) 60%, var(--color-border));
+}
+
+.neuro-app,
+.neuro-app header,
+.neuro-app aside,
+.neuro-app main {
+  transition: background-color 600ms ease, color 600ms ease, border-color 600ms ease, width 260ms ease;
+}
+
+.focus-ring:focus-visible {
+  outline: 3px solid var(--color-ring);
+  outline-offset: 3px;
+}
+
+.connection-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.mascot-pop {
+  animation: mascot-pop 2.8s ease-in-out infinite;
+}
+
+@keyframes mascot-pop {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.sunbeam-float {
+  animation: sunbeam-float 4.5s ease-in-out infinite;
+}
+
+@keyframes sunbeam-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.wellness-ring {
+  background: conic-gradient(var(--color-sunshine) 0%, var(--color-positive) var(--progress), var(--color-muted) 0);
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: wave 1s ease-in-out infinite alternate;
+}
+
+.wave-bar:nth-child(2n) {
+  animation-delay: 160ms;
+}
+
+.wave-bar:nth-child(3n) {
+  animation-delay: 320ms;
+}
+
+@keyframes wave {
+  from { transform: scaleY(0.45); }
+  to { transform: scaleY(1); }
+}
+
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.reduced-motion .mascot-pop,
+.reduced-motion .sunbeam-float {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .mascot-pop,
+  .sunbeam-float {
+    animation: none;
+  }
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    min-width: 320px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Lexend", sans-serif;
+    font-feature-settings: "ss01" on;
+  }
+  button, input, textarea, select { font: inherit; }
+  button, a, input, textarea, select { outline-offset: 3px; }
+  ::selection { background: color-mix(in oklab, var(--color-sunshine) 42%, transparent); }
+}
+
+/* Hide injected Google Translate banner, toolbar, and popup chrome */
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-l4eHX-hSRGPd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-tooltip,
+.goog-tooltip:hover {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
