@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import {
   GoogleTranslateWidget,
+  LanguageVoiceControls,
   TTSProvider,
   getGoogleTranslateLanguage,
   setGoogleTranslateLanguage,
@@ -124,5 +125,45 @@ describe("Language & TTS integration", () => {
     act(() => {
       root.unmount();
     });
+  });
+
+  it("syncs dynamically populated Google Translate combo languages into the selector", () => {
+    const host = document.createElement("div");
+    host.id = "google_translate_element";
+    const combo = document.createElement("select");
+    combo.className = "goog-te-combo";
+    [
+      { value: "", text: "Select Language" },
+      { value: "af", text: "Afrikaans" },
+      { value: "hi", text: "Hindi" },
+      { value: "sw", text: "Swahili" },
+      { value: "zu", text: "Zulu" },
+    ].forEach(({ value, text }) => {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = text;
+      combo.appendChild(opt);
+    });
+    host.appendChild(combo);
+    document.body.appendChild(host);
+
+    const root = createRoot(container);
+    act(() => {
+      root.render(
+        <TTSProvider>
+          <LanguageVoiceControls compact />
+        </TTSProvider>,
+      );
+    });
+
+    const optionValues = Array.from(container.querySelectorAll("select option")).map(
+      (opt) => (opt as HTMLOptionElement).value,
+    );
+    expect(optionValues).toEqual(["en", "af", "hi", "sw", "zu"]);
+
+    act(() => {
+      root.unmount();
+    });
+    host.remove();
   });
 });

@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import {
-  SUPPORTED_LANGUAGES,
   getGoogleTranslateLanguage,
   setGoogleTranslateLanguage,
+  useGoogleTranslateLanguages,
   useTTS,
 } from "@/components/neuroease/language-tts";
 import { PageHeading, Panel } from "@/components/neuroease/shared";
@@ -62,6 +62,7 @@ function SettingsToggle({
 function SettingsPage() {
   const { settings, updateSettings, deletePersonalData } = useNeuroEase();
   const { ttsEnabled, setTtsEnabled, stop } = useTTS();
+  const languages = useGoogleTranslateLanguages();
   const [language, setLanguage] = useState("en");
 
   useEffect(() => {
@@ -198,9 +199,9 @@ function SettingsPage() {
               id="settings-language"
               value={language}
               onChange={(event) => changeLanguage(event.target.value)}
-              className="min-h-11 rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="notranslate min-h-11 max-w-[200px] rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {SUPPORTED_LANGUAGES.map((item) => (
+              {languages.map((item) => (
                 <option key={item.code} value={item.code}>
                   {item.label}
                 </option>

@@ -35,7 +35,12 @@ declare global {
   }
 }
 
-export const SUPPORTED_LANGUAGES = [
+export interface LanguageOption {
+  code: string;
+  label: string;
+}
+
+export const FALLBACK_LANGUAGES: ReadonlyArray<LanguageOption> = [
   { code: "en", label: "English" },
   { code: "hi", label: "हिन्दी (Hindi)" },
   { code: "es", label: "Español" },
@@ -44,7 +49,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: "pt", label: "Português" },
   { code: "ja", label: "日本語" },
   { code: "ar", label: "العربية" },
-] as const;
+];
 
 export function getGoogleTranslateLanguage(): string {
   if (typeof document === "undefined") return "en";
@@ -66,9 +71,82 @@ export function setGoogleTranslateLanguage(langCode: string) {
     "#google_translate_element select.goog-te-combo",
   );
   if (combo) {
-    combo.value = langCode;
+    const hasExact = Array.from(combo.options).some((opt) => opt.value === langCode);
+    combo.value = hasExact ? langCode : langCode === "en" ? "" : langCode;
     combo.dispatchEvent(new Event("change", { bubbles: true }));
   }
+}
+
+function readComboLanguages(): LanguageOption[] {
+  if (typeof document === "undefined") return [...FALLBACK_LANGUAGES];
+  const combo = document.querySelector<HTMLSelectElement>(
+    "#google_translate_element select.goog-te-combo",
+  );
+  if (!combo || combo.options.length <= 1) return [];
+
+  const seen = new Set<string>(["en"]);
+  const options: LanguageOption[] = [{ code: "en", label: "English" }];
+
+  for (const option of Array.from(combo.options)) {
+    const code = option.value.trim();
+    const label = (option.textContent ?? "").trim();
+    if (!code || seen.has(code)) continue;
+    seen.add(code);
+    options.push({ code, label: label || code });
+  }
+
+  return options.length > 1 ? options : [];
+}
+
+export function useGoogleTranslateLanguages(): LanguageOption[] {
+  const [languages, setLanguages] = useState<LanguageOption[]>([...FALLBACK_LANGUAGES]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+
+    const syncLanguages = () => {
+      const parsed = readComboLanguages();
+      if (parsed.length > 1) {
+        setLanguages(parsed);
+        return true;
+      }
+      return false;
+    };
+
+    if (syncLanguages()) return;
+
+    const container = document.getElementById("google_translate_element");
+    const observer = new MutationObserver(() => {
+      if (syncLanguages()) {
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(container ?? document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    // Polling backup in case Google Translate populates options asynchronously
+    const poll = window.setInterval(() => {
+      if (syncLanguages()) {
+        window.clearInterval(poll);
+        observer.disconnect();
+      }
+    }, 400);
+
+    const stopPolling = window.setTimeout(() => {
+      window.clearInterval(poll);
+    }, 15000);
+
+    return () => {
+      observer.disconnect();
+      window.clearInterval(poll);
+      window.clearTimeout(stopPolling);
+    };
+  }, []);
+
+  return languages;
 }
 
 // --- PART 1: TEXT-TO-SPEECH (TTS) ON HOVER CONTEXT ---
@@ -231,7 +309,7 @@ export const GoogleTranslateWidget = memo(() => {
   return (
     <div
       id="google_translate_element"
-      className="pointer-events-none fixed -left-[9999px] top-0 h-0 w-0 overflow-hidden opacity-0"
+      className="pointer-events-none fixed -left-[9999px] top-0 h-px w-px overflow-hidden opacity-0"
       aria-hidden="true"
     />
   );
@@ -241,6 +319,7 @@ GoogleTranslateWidget.displayName = "GoogleTranslateWidget";
 
 export function LanguageVoiceControls({ compact = false }: { compact?: boolean }) {
   const { ttsEnabled, setTtsEnabled, stop } = useTTS();
+  const languages = useGoogleTranslateLanguages();
   const [language, setLanguage] = useState("en");
 
   useEffect(() => {
@@ -267,9 +346,9 @@ export function LanguageVoiceControls({ compact = false }: { compact?: boolean }
           value={language}
           onChange={(event) => handleLanguageChange(event.target.value)}
           aria-label="Choose language"
-          className="focus-ring min-h-10 cursor-pointer rounded-full border border-border bg-card pl-8 pr-3 text-xs font-medium text-foreground transition-colors hover:border-sunshine"
+          className="notranslate focus-ring min-h-10 max-w-[165px] cursor-pointer truncate rounded-full border border-border bg-card pl-8 pr-3 text-xs font-medium text-foreground transition-colors hover:border-sunshine"
         >
-          {SUPPORTED_LANGUAGES.map((item) => (
+          {languages.map((item) => (
             <option key={item.code} value={item.code}>
               {item.label}
             </option>
